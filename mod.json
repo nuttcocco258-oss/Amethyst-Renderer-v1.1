@@ -1,0 +1,273 @@
+{
+  "geode": "6.0.0",
+  "gd": {
+    "win": "2.2091",
+    "android": "2.2091"
+  },
+  "version": "v1.1.0",
+  "id": "cocconut.amethyst-renderer",
+  "name": "Amethyst Renderer",
+  "developer": "Cocconut",
+  "description": "Bloom, rayos de luz y color para tus niveles.",
+  "dependencies": {
+    "geode.node-ids": ">=1.0.0"
+  },
+  "settings": {
+    "t0": {
+      "type": "title",
+      "name": "General"
+    },
+    "enabled": {
+      "type": "bool",
+      "name": "Activar Amethyst",
+      "default": true,
+      "description": "Activar Amethyst"
+    },
+    "preset": {
+      "type": "string",
+      "name": "Preset",
+      "default": "Personalizado",
+      "one-of": [
+        "Personalizado",
+        "Cristal",
+        "Cine",
+        "Neon",
+        "Ligero"
+      ],
+      "description": "Los presets ignoran los sliders de efectos. Usa Personalizado para ajustarlos."
+    },
+    "samples": {
+      "type": "int",
+      "name": "Calidad (muestras)",
+      "default": 24,
+      "min": 8,
+      "max": 48,
+      "description": "Más muestras = mejor bloom y rayos, menos FPS.",
+      "control": {
+        "slider": true
+      }
+    },
+    "compare": {
+      "type": "bool",
+      "name": "Comparar (mitad y mitad)",
+      "default": false,
+      "description": "Izquierda: original. Derecha: Amethyst."
+    },
+    "t1": {
+      "type": "title",
+      "name": "Luz"
+    },
+    "bloom": {
+      "type": "float",
+      "name": "Bloom",
+      "default": 0.8,
+      "min": 0,
+      "max": 3,
+      "description": "Bloom",
+      "control": {
+        "slider": true,
+        "slider-step": 0.05
+      }
+    },
+    "bloom-threshold": {
+      "type": "float",
+      "name": "Umbral del bloom",
+      "default": 0.65,
+      "min": 0,
+      "max": 1,
+      "description": "Umbral del bloom",
+      "control": {
+        "slider": true,
+        "slider-step": 0.05
+      }
+    },
+    "bloom-radius": {
+      "type": "float",
+      "name": "Radio del bloom",
+      "default": 1.0,
+      "min": 0.2,
+      "max": 3,
+      "description": "Radio del bloom",
+      "control": {
+        "slider": true,
+        "slider-step": 0.05
+      }
+    },
+    "rays": {
+      "type": "float",
+      "name": "Rayos de luz",
+      "default": 0.35,
+      "min": 0,
+      "max": 2,
+      "description": "Rayos de luz",
+      "control": {
+        "slider": true,
+        "slider-step": 0.05
+      }
+    },
+    "sun-x": {
+      "type": "float",
+      "name": "Posición X del sol",
+      "default": 0.75,
+      "min": 0,
+      "max": 1,
+      "description": "Posición X del sol",
+      "control": {
+        "slider": true,
+        "slider-step": 0.05
+      }
+    },
+    "sun-y": {
+      "type": "float",
+      "name": "Posición Y del sol",
+      "default": 0.9,
+      "min": 0,
+      "max": 1,
+      "description": "Posición Y del sol",
+      "control": {
+        "slider": true,
+        "slider-step": 0.05
+      }
+    },
+    "relief": {
+      "type": "float",
+      "name": "Relieve / sombras falsas",
+      "default": 0.3,
+      "min": 0,
+      "max": 2,
+      "description": "Relieve / sombras falsas",
+      "control": {
+        "slider": true,
+        "slider-step": 0.05
+      }
+    },
+    "t3": {
+      "type": "title",
+      "name": "Color"
+    },
+    "exposure": {
+      "type": "float",
+      "name": "Exposición",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 2,
+      "description": "Exposición",
+      "control": {
+        "slider": true,
+        "slider-step": 0.05
+      }
+    },
+    "contrast": {
+      "type": "float",
+      "name": "Contraste",
+      "default": 1.08,
+      "min": 0.5,
+      "max": 2,
+      "description": "Contraste",
+      "control": {
+        "slider": true,
+        "slider-step": 0.05
+      }
+    },
+    "saturation": {
+      "type": "float",
+      "name": "Saturación",
+      "default": 1.15,
+      "min": 0,
+      "max": 2,
+      "description": "Saturación",
+      "control": {
+        "slider": true,
+        "slider-step": 0.05
+      }
+    },
+    "temperature": {
+      "type": "float",
+      "name": "Temperatura",
+      "default": 0.0,
+      "min": -1,
+      "max": 1,
+      "description": "Temperatura",
+      "control": {
+        "slider": true,
+        "slider-step": 0.05
+      }
+    },
+    "tonemap": {
+      "type": "float",
+      "name": "Tonemapping ACES",
+      "default": 0.4,
+      "min": 0,
+      "max": 1,
+      "description": "Tonemapping ACES",
+      "control": {
+        "slider": true,
+        "slider-step": 0.05
+      }
+    },
+    "amethyst": {
+      "type": "float",
+      "name": "Tinte amatista",
+      "default": 0.15,
+      "min": 0,
+      "max": 1,
+      "description": "Tinte amatista",
+      "control": {
+        "slider": true,
+        "slider-step": 0.05
+      }
+    },
+    "t4": {
+      "type": "title",
+      "name": "Cámara"
+    },
+    "sharpen": {
+      "type": "float",
+      "name": "Nitidez",
+      "default": 0.25,
+      "min": 0,
+      "max": 2,
+      "description": "Nitidez",
+      "control": {
+        "slider": true,
+        "slider-step": 0.05
+      }
+    },
+    "chroma": {
+      "type": "float",
+      "name": "Aberración cromática",
+      "default": 0.15,
+      "min": 0,
+      "max": 2,
+      "description": "Aberración cromática",
+      "control": {
+        "slider": true,
+        "slider-step": 0.05
+      }
+    },
+    "vignette": {
+      "type": "float",
+      "name": "Viñeta",
+      "default": 0.3,
+      "min": 0,
+      "max": 1,
+      "description": "Viñeta",
+      "control": {
+        "slider": true,
+        "slider-step": 0.05
+      }
+    },
+    "grain": {
+      "type": "float",
+      "name": "Grano de película",
+      "default": 0.0,
+      "min": 0,
+      "max": 1,
+      "description": "Grano de película",
+      "control": {
+        "slider": true,
+        "slider-step": 0.05
+      }
+    }
+  }
+}
