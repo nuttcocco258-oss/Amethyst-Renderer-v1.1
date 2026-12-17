@@ -4,11 +4,16 @@
     "win": "2.2091",
     "android": "2.2091"
   },
-  "version": "v1.1.0",
+  "version": "v1.2.0",
   "id": "cocconut.amethyst-renderer",
   "name": "Amethyst Renderer",
   "developer": "Cocconut",
   "description": "Bloom, rayos de luz y color para tus niveles.",
+  "resources": {
+    "sprites": [
+      "resources/crystal.png"
+    ]
+  },
   "dependencies": {
     "geode.node-ids": ">=1.0.0"
   },

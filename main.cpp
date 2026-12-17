@@ -144,15 +144,15 @@ class $modify(AmethystPause, PauseLayer) {
     void customSetup() {
         PauseLayer::customSetup();
 
-        // Menú propio en la esquina superior izquierda, así siempre se ve
-        auto size = CCDirector::get()->getWinSize();
+        // Botón pequeño en la esquina inferior izquierda, sin fondo
         auto menu = CCMenu::create();
-        menu->setPosition({28.f, size.height - 28.f});
+        menu->setPosition({22.f, 24.f});
         menu->setID("amethyst-menu"_spr);
         this->addChild(menu, 100);
 
-        auto icon = createModLogo(Mod::get());
-        limitNodeSize(icon, {36.f, 36.f}, 10.f, .1f);
+        auto icon = CCSprite::create("crystal.png"_spr);
+        if (!icon) return;
+        limitNodeSize(icon, {28.f, 30.f}, 1.f, .1f);
         auto button = CCMenuItemSpriteExtra::create(
             icon, this, menu_selector(AmethystPause::onAmethyst)
         );
