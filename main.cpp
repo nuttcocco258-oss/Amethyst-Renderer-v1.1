@@ -47,7 +47,10 @@ class AmethystNode : public CCNode {
         glGetIntegerv(GL_VIEWPORT, vp);
         if (vp[2] <= 0 || vp[3] <= 0) return;
 
+        // Asegura que la textura se use en la unidad 0
+        glActiveTexture(GL_TEXTURE0);
         ccGLBindTexture2D(m_texture);
+        glBindTexture(GL_TEXTURE_2D, m_texture);
         if (vp[2] != m_width || vp[3] != m_height) {
             m_width = vp[2];
             m_height = vp[3];
@@ -57,7 +60,16 @@ class AmethystNode : public CCNode {
             glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
             glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
         }
+        while (glGetError() != GL_NO_ERROR) {}
         glCopyTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, vp[0], vp[1], m_width, m_height);
+
+        // Si la copia falla, no dibuja nada: se ve el juego normal en vez de negro
+        if (auto error = glGetError(); error != GL_NO_ERROR) {
+            static bool logged = false;
+            if (!logged) log::error("Amethyst: no se pudo copiar la pantalla (GL {})", error);
+            logged = true;
+            return;
+        }
 
         m_program->use();
 
